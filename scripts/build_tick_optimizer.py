@@ -221,10 +221,6 @@ tag @e[tag=executor] remove executor
 tag @e[tag=same_id] remove same_id
 """
 
-INPUT_SLOT_CHANGE_TRACK = """execute as @s[tag=svm_ep.power_user] store result score @s input.selected_slot run data get entity @s SelectedItemSlot
-execute as @s[tag=svm_ep.power_user] unless score @s input.selected_slot_last_tick = @s input.selected_slot run function input:slot_change/on_change
-"""
-
 OVERRIDE_FILES: dict[str, str] = {
     "pack.mcmeta": json.dumps(PACK_MCMETA, ensure_ascii=False, indent=2) + "\n",
     "data/stellarity/function/entity/main.mcfunction": STELLARITY_ENTITY_MAIN,
@@ -234,7 +230,6 @@ OVERRIDE_FILES: dict[str, str] = {
     "data/incendium/function/clocks/main.mcfunction": INCENDIUM_CLOCKS_MAIN,
     "data/incendium/function/technical/entity_id/reset.mcfunction": INCENDIUM_ENTITY_ID_RESET,
     "data/svm_ep/function/tick.mcfunction": SVM_EP_TICK,
-    "data/input/function/slot_change/track.mcfunction": INPUT_SLOT_CHANGE_TRACK,
 }
 
 

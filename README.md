@@ -190,7 +190,7 @@ python3 scripts/build_tick_optimizer.py DrakesCraft_TickOptimizer
 Key optimizations:
 - **Stellarity (`stellarity:entity/main` & `#stellarity:entity_awareness_checks`)**: Adds `#stellarity:end_variant_animals` to `#stellarity:entity_awareness_checks` and filters `stellarity:entity/main` by `tag=!stellarity.aware,tag=!smithed.entity` before evaluating `predicate=stellarity:entity/end_variant_animals`, preventing per-tick full NBT serialization (`Entity.saveWithoutId`) of Overworld farm animals.
 - **Incendium (`incendium:clocks/main` & `incendium:technical/entity_id/reset`)**: Re-initializes `in.eid` on already-checked mobs directly inside `incendium:technical/entity_id/reset` when `$current.id` wraps at `32768`, removing the per-tick `@e[type=#incendium:mobs_no_player] unless score @s in.eid matches 0..32767` sweep from the 1-tick clock.
-- **SVM Powers (`svm_ep:tick` & `input:slot_change/track`)**: Narrows player-only, `item_display`-only, `marker`-only, and `svm_ep.black_hole`-only selectors, evaluates `scores={...}` before `if entity @s[predicate=!svm_ep:time_stopped]`, filters `tag @e[tag=executor] remove executor` / `tag @e[tag=same_id] remove same_id`, and gates `data get entity @s SelectedItemSlot` to `tag=svm_ep.power_user`.
+- **SVM Powers (`svm_ep:tick`)**: Narrows player-only, `item_display`-only, `marker`-only, and `svm_ep.black_hole`-only selectors, evaluates `scores={...}` before `if entity @s[predicate=!svm_ep:time_stopped]`, filters `tag @e[tag=executor] remove executor` / `tag @e[tag=same_id] remove same_id`. `input:slot_change/track` is intentionally left upstream: it runs once per player, and players without a power still need hotbar tracking to select the moveset/menu slots.
 
 ---
 

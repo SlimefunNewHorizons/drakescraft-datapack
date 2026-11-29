@@ -74,10 +74,11 @@ class BuildTickOptimizerTest(unittest.TestCase):
                 "execute as @e[type=item_display,scores={svm_ep.particle=1..}", svm_tick
             )
 
-            input_track = (
-                out_dir / "data/input/function/slot_change/track.mcfunction"
-            ).read_text(encoding="utf-8")
-            self.assertIn("execute as @s[tag=svm_ep.power_user]", input_track)
+            # Hotbar tracking stays upstream: players without a power still pick the
+            # moveset/menu slots through input:slot_change, and it only runs per player.
+            self.assertFalse(
+                (out_dir / "data/input/function/slot_change/track.mcfunction").exists()
+            )
 
     def test_builds_valid_zip_archive(self) -> None:
         """Verify ZIP archive output contains all expected files and valid JSON."""

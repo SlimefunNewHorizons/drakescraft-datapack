@@ -69,6 +69,12 @@ execute as @a at @s run function incendium:player/main
 # mob init
 execute as @e[type=#incendium:mobs_no_player, tag=!in.checked] at @s run function incendium:entity/mob/init
 
+# DrakesCraft (#430): upstream re-checked every mob for a missing eid each tick. Every 100t is enough
+# to recover in.checked mobs that were unloaded while entity_id/reset ran.
+scoreboard players add #dc_eid_recheck in.dummy 1
+execute if score #dc_eid_recheck in.dummy matches 100.. as @e[type=#incendium:mobs_no_player,tag=in.checked] unless score @s in.eid matches 0..32767 run function incendium:technical/entity_id/check
+execute if score #dc_eid_recheck in.dummy matches 100.. run scoreboard players set #dc_eid_recheck in.dummy 0
+
 execute as @e[type=#incendium:mobs_no_player, tag=in.ticking_entity] at @s run function incendium:entity/mob/main
 
 execute as @e[type=#incendium:mobs,scores={in.frozen=1..},predicate=incendium:random/10] run function incendium:entity/chilling

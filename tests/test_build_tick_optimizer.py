@@ -41,7 +41,13 @@ class BuildTickOptimizerTest(unittest.TestCase):
             incendium_main = (
                 out_dir / "data/incendium/function/clocks/main.mcfunction"
             ).read_text(encoding="utf-8")
-            self.assertNotIn("unless score @s in.eid matches 0..32767", incendium_main)
+            self.assertNotIn(
+                "execute as @e[type=#incendium:mobs_no_player] unless score @s in.eid", incendium_main
+            )
+            self.assertIn(
+                "execute if score #dc_eid_recheck in.dummy matches 100.. as @e[type=#incendium:mobs_no_player,tag=in.checked] unless score @s in.eid matches 0..32767 run function incendium:technical/entity_id/check",
+                incendium_main,
+            )
 
             incendium_reset = (
                 out_dir / "data/incendium/function/technical/entity_id/reset.mcfunction"
